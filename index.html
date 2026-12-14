@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Chaveamento — Campeonato de Tênis de Mesa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-success: 3px solid var(--tertiary);
+      --indicator-error: 3px solid var(--error);
+      --indicator-info: 3px solid var(--primary);
+
+      /* Shared tokens */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Control sizing */
+      --control-h: 2.75rem;
+      --tag-h: 1.5rem;
+      --bar-h: 1.125rem;
+      --border-thin: 1px;
+      --border-med: 2px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: var(--border-med) solid var(--focus);
+      outline-offset: var(--space-xs);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Typography */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .headline-display {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .headline-display strong {
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header block */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: var(--border-med) solid transparent;
+    }
+
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-tile.is-positive {
+      border-bottom: var(--border-med) solid var(--tertiary);
+    }
+    .kpi-tile.is-conflict {
+      border-bottom: var(--border-med) solid var(--error);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .kpi-helper {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigation Tabs */
+    .view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--border-med) solid transparent;
+      min-height: var(--control-h);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0 var(--space-sm);
+      height: var(--tag-h);
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+    }
+    .tab-btn.is-active .tab-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Notifications / Callout Strip */
+    .notice-strip {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--indicator-info);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .notice-strip.is-success {
+      border-left: var(--indicator-success);
+    }
+    .notice-strip.is-error {
+      border-left: var(--indicator-error);
+      background: var(--error-container);
+    }
+
+    .notice-lead {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .notice-icon {
+      flex-shrink: 0;
+      margin-top: var(--space-xs);
+    }
+    .notice-icon.is-info { color: var(--primary); }
+    .notice-icon.is-success { color: var(--tertiary); }
+    .notice-icon.is-error { color: var(--error); }
+
+    /* Buttons (Carbon square corners, 44px touch target) */
+    .btn {
+      appearance: none;
+      border-radius: 0;
+      min-height: var(--control-h);
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: var(--border-thin) solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Form Controls — Always-visible labels above inputs */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 210px;
+      flex: 1 1 220px;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .field-input,
+    .field-select {
+      height: var(--control-h);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .field-input:focus-visible,
+    .field-select:focus-visible {
+      outline: var(--border-med) solid var(--focus);
+      outline-offset: 0;
+    }
+
+    /* Section Structure */
+    .tournament-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .tournament-section.is-hidden {
+      display: none;
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Status Pill / Tag */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: var(--tag-h);
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-blue {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-green {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag-red {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Bracket Canvas (Horizontal scrolling wrapper so bracket lines stay true on narrow screens) */
+    .bracket-scroll {
+      overflow-x: auto;
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+
+    .bracket-grid {
+      display: grid;
+      gap: var(--space-xl);
+      align-items: stretch;
+      min-width: 900px;
+    }
+    .bracket-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(250px, 1fr)) minmax(210px, 0.85fr);
+    }
+    .bracket-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(235px, 1fr)) minmax(200px, 0.8fr);
+    }
+    .bracket-grid.cols-5 {
+      grid-template-columns: repeat(5, minmax(230px, 1fr)) minmax(200px, 0.8fr);
+    }
+
+    .round-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .round-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .round-matches {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: var(--space-md);
+      flex: 1 1 auto;
+    }
+
+    /* Match Card */
+    .match-card {
+      background: var(--background);
+      border: var(--rule);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .match-card.has-conflict {
+      border-color: var(--error);
+      border-left: var(--indicator-error);
+    }
+    .match-card.is-complete {
+      border-left: var(--indicator-success);
+    }
+    .match-card.is-bye {
+      background: var(--surface-container-low);
+    }
+
+    .match-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .match-status-ok {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .match-status-conflict {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .slot-btn {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-sm);
+      min-height: var(--control-h);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .slot-btn + .slot-btn {
+      border-top: var(--rule);
+    }
+    .slot-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .slot-btn:disabled {
+      cursor: default;
+    }
+    .slot-btn.is-winner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .slot-btn.is-eliminated {
+      color: var(--on-surface-variant);
+      opacity: 0.72;
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .slot-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+    .slot-btn.is-eliminated .slot-name {
+      font-weight: 400;
+      text-decoration: line-through;
+    }
+
+    .slot-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .slot-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .slot-turma {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0 var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Champion Box */
+    .champion-box {
+      background: var(--background);
+      border: var(--rule);
+      border-top: var(--indicator);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: auto 0;
+    }
+
+    .champion-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    /* Swap Tool Panel */
+    .swap-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Tables (Carbon: zebra rows, gray 20 header, mono headers, no vertical lines) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    table.data-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody tr {
+      border-top: var(--rule);
+    }
+    table.data-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    table.data-table tbody tr.is-conflict-row {
+      background: var(--error-container);
+    }
+
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: middle;
+    }
+
+    .td-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+    .td-num {
+      font-family: var(--font-label);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Audit Grid (2-column asymmetric split 8 + 4) */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .layer-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .layer-box .layer-inner {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Simple Data Viz: Class Distribution Bars */
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: minmax(125px, 150px) minmax(0, 1fr) 56px;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chart-track {
+      height: var(--bar-h);
+      background: var(--surface-container-high);
+      position: relative;
+      display: flex;
+    }
+
+    .chart-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chart-fill.is-secondary {
+      background: var(--data-context);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      background: var(--data-1);
+    }
+    .legend-swatch.is-context {
+      background: var(--data-context);
+    }
+
+    /* Dedup List */
+    .dedup-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .dedup-item {
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .dedup-item + .dedup-item {
+      border-top: var(--rule);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 520px) {
+      .chart-row {
+        grid-template-columns: 1fr 48px;
+      }
+      .chart-row .chart-label {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    @media (max-width: 960px) {
+      .audit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .field-group {
+        min-width: 0;
+      }
+      .btn {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .bracket-scroll { overflow: visible; padding: var(--space-sm); }
+      .bracket-grid { min-width: 0; gap: var(--space-md); }
+      .tournament-section.is-hidden { display: flex !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="label">Torneio Esportivo TEC · Tênis de Mesa · Chaveamento Interativo</span>
+        <div class="masthead-actions no-print">
+          <button type="button" class="btn btn-secondary" id="btn-export-csv" onclick="exportAllBracketsCsv()">
+            <span>Exportar Chaveamento (CSV)</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M8 2v8M5 7l3 3 3-3M2.5 11.5v2h11v-2"/>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-reshuffle-all" onclick="reshuffleAllBrackets()">
+            <span>Sortear Todas as Chaves</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 5h3l2 3 2-3h5M2 11h3l2-3 2 3h5M12.5 3.5L14 5l-1.5 1.5M12.5 9.5L14 11l-1.5 1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="headline-display">Chaveamento do Campeonato de <strong>Tênis de Mesa</strong></h1>
+      <p class="lede">
+        Tabelas eliminatórias separadas para as modalidades <strong>Duplas</strong> e <strong>Individual</strong>, consolidadas a partir das inscrições da planilha do torneio. O algoritmo de sorteio impede que duplas ou alunos da mesma turma se enfrentem na primeira fase e evita confrontos entre parceiros na chave individual.
+      </p>
+    </header>
+
+    <!-- KPI SUMMARY -->
+    <section aria-label="Resumo do Campeonato">
+      <div class="kpi-grid">
+        <div class="kpi-tile is-primary">
+          <span class="label">01 · Atletas Únicos</span>
+          <span class="kpi-value" id="kpi-athletes">18</span>
+          <span class="kpi-helper">12 em duplas confirmadas + 6 avulsos</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">02 · Duplas Confirmadas</span>
+          <span class="kpi-value" id="kpi-doubles">6</span>
+          <span class="kpi-helper">5 duplicidades mútuas consolidadas</span>
+        </div>
+        <div class="kpi-tile is-positive" id="kpi-conflict-tile">
+          <span class="label">03 · Conflitos de Sala (1ª Fase)</span>
+          <span class="kpi-value" id="kpi-conflicts">0</span>
+          <span class="kpi-helper" id="kpi-conflicts-helper">Todas as chaves respeitam a regra</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">04 · Partidas Definidas</span>
+          <span class="kpi-value" id="kpi-progress">0/0</span>
+          <span class="kpi-helper">Clique nos nomes para avançar vencedores</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW FILTER TABS -->
+    <nav class="view-bar no-print" aria-label="Filtro de visualização das modalidades">
+      <div class="tab-row" role="tablist">
+        <button type="button" class="tab-btn is-active" id="tab-all" role="tab" aria-selected="true" onclick="setActiveView('all')">
+          <span>Visão Completa</span>
+          <span class="tab-count">Duplas + Individual</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-doubles" role="tab" aria-selected="false" onclick="setActiveView('doubles')">
+          <span>Modalidade Duplas</span>
+          <span class="tab-count" id="tab-doubles-count">6 duplas</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-singles" role="tab" aria-selected="false" onclick="setActiveView('singles')">
+          <span>Modalidade Individual</span>
+          <span class="tab-count" id="tab-singles-count">18 atletas</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-audit" role="tab" aria-selected="false" onclick="setActiveView('audit')">
+          <span>Inscrições &amp; Turmas</span>
+          <span class="tab-count">18 registros</span>
+        </button>
+      </div>
+      <span class="label" id="persist-status" aria-live="polite">Estado sincronizado</span>
+    </nav>
+
+    <!-- GLOBAL INLINE STATUS BANNER -->
+    <div class="notice-strip is-success" id="global-banner" role="status" aria-live="polite">
+      <div class="notice-lead">
+        <svg class="notice-icon is-success" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5"/>
+          <path d="M5.2 8.2l1.9 1.9 3.7-4"/>
+        </svg>
+        <span id="global-banner-text">
+          Chaveamentos carregados sem conflitos de turma na primeira fase. As duas duplas de DS (2° Ano Tarde) foram alocadas em lados opostos da chave de Duplas.
+        </span>
+      </div>
+      <span class="label" id="global-seed-label">Semente determinística</span>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: MODALIDADE DUPLAS                                     -->
+    <!-- ================================================================ -->
+    <section class="tournament-section" id="section-doubles" aria-labelledby="heading-doubles">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="label">Modalidade 01 · Chave Eliminatória</span>
+          <h2 class="section-title" id="heading-doubles">Chaveamento <strong>Duplas</strong></h2>
+        </div>
+        <div id="doubles-conflict-badge">
+          <span class="tag tag-green">0 conflitos de sala na 1ª fase</span>
+        </div>
+      </div>
+
+      <div class="controls-row no-print">
+        <div class="field-group">
+          <label class="field-label" for="doubles-pool-select">Composição das Duplas</label>
+          <select class="field-select" id="doubles-pool-select" onchange="changeDoublesPool(this.value)">
+            <option value="confirmed">Somente 6 duplas confirmadas (padrão da planilha)</option>
+            <option value="with-solos">Incluir 3 duplas formadas com os 6 avulsos (9 duplas)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="reshuffleBracket('doubles')">
+          <span>Sortear Chave de Duplas</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M13 4v3.5H9.5M3 12V8.5h3.5M12.7 7A5 5 0 0 0 4.2 4.8L3 6M3.3 9a5 5 0 0 0 8.5 2.2L13 10"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-danger-ghost" id="btn-reset-doubles" onclick="resetBracketResults('doubles', this)">
+          <span>Limpar Resultados</span>
+        </button>
+      </div>
+
+      <!-- Bracket Tree: Duplas -->
+      <div class="bracket-scroll" aria-label="Árvore de chaveamento de Duplas">
+        <div id="doubles-bracket-container"></div>
+      </div>
+
+      <!-- Manual Swap Tool: Duplas -->
+      <div class="swap-panel no-print">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="label">Ajuste Manual · Verificação Instantânea</span>
+            <h3 class="subhead">Trocar Posição na 1ª Fase — Duplas</h3>
+          </div>
+          <span class="label" id="doubles-swap-feedback">Selecione duas duplas para trocar suas posições</span>
+        </div>
+        <div class="controls-row" style="padding: 0; background: transparent;">
+          <div class="field-group">
+            <label class="field-label" for="doubles-swap-a">Dupla A (posição atual)</label>
+            <select class="field-select" id="doubles-swap-a"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="doubles-swap-b">Dupla B (trocar com)</label>
+            <select class="field-select" id="doubles-swap-b"></select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="executeSwap('doubles')">
+            <span>Trocar Posições</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Table: Duplas -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">Tabela de Confrontos — Duplas (1ª Fase e Avanços Diretos)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Jogo</th>
+                <th>Fase</th>
+                <th>Lado A</th>
+                <th>Turma A</th>
+                <th>Lado B</th>
+                <th>Turma B</th>
+                <th>Regra de Sala</th>
+                <th>Vencedor</th>
+              </tr>
+            </thead>
+            <tbody id="doubles-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: MODALIDADE INDIVIDUAL                                 -->
+    <!-- ================================================================ -->
+    <section class="tournament-section" id="section-singles" aria-labelledby="heading-singles">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="label">Modalidade 02 · Chave Eliminatória</span>
+          <h2 class="section-title" id="heading-singles">Chaveamento <strong>Individual</strong></h2>
+        </div>
+        <div id="singles-conflict-badge">
+          <span class="tag tag-green">0 conflitos de sala ou dupla na 1ª fase</span>
+        </div>
+      </div>
+
+      <div class="controls-row no-print">
+        <div class="field-group">
+          <label class="field-label" for="singles-pool-select">Atletas Participantes</label>
+          <select class="field-select" id="singles-pool-select" onchange="changeSinglesPool(this.value)">
+            <option value="all-18">Todos os 18 atletas inscritos (padrão completo)</option>
+            <option value="solo-6">Somente os 6 atletas sem dupla definida</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="reshuffleBracket('singles')">
+          <span>Sortear Chave Individual</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M13 4v3.5H9.5M3 12V8.5h3.5M12.7 7A5 5 0 0 0 4.2 4.8L3 6M3.3 9a5 5 0 0 0 8.5 2.2L13 10"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-danger-ghost" id="btn-reset-singles" onclick="resetBracketResults('singles', this)">
+          <span>Limpar Resultados</span>
+        </button>
+      </div>
+
+      <!-- Bracket Tree: Individual -->
+      <div class="bracket-scroll" aria-label="Árvore de chaveamento Individual">
+        <div id="singles-bracket-container"></div>
+      </div>
+
+      <!-- Manual Swap Tool: Individual -->
+      <div class="swap-panel no-print">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="label">Ajuste Manual · Verificação Instantânea</span>
+            <h3 class="subhead">Trocar Posição na 1ª Fase — Individual</h3>
+          </div>
+          <span class="label" id="singles-swap-feedback">Selecione dois atletas para trocar suas posições</span>
+        </div>
+        <div class="controls-row" style="padding: 0; background: transparent;">
+          <div class="field-group">
+            <label class="field-label" for="singles-swap-a">Atleta A (posição atual)</label>
+            <select class="field-select" id="singles-swap-a"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="singles-swap-b">Atleta B (trocar com)</label>
+            <select class="field-select" id="singles-swap-b"></select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="executeSwap('singles')">
+            <span>Trocar Posições</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Table: Individual -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">Tabela de Confrontos — Individual (Preliminar e Oitavas / 1ª Fase)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Jogo</th>
+                <th>Fase</th>
+                <th>Atleta A</th>
+                <th>Turma A</th>
+                <th>Atleta B</th>
+                <th>Turma B</th>
+                <th>Regra de Sala / Dupla</th>
+                <th>Vencedor</th>
+              </tr>
+            </thead>
+            <tbody id="singles-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: AUDITORIA DE INSCRIÇÕES E TURMAS                      -->
+    <!-- ================================================================ -->
+    <section class="tournament-section" id="section-audit" aria-labelledby="heading-audit">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="label">Dados da Planilha · Auditoria e Deduplicação</span>
+          <h2 class="section-title" id="heading-audit">Inscrições Consolidadas &amp; <strong>Turmas</strong></h2>
+        </div>
+        <span class="tag tag-blue">Fonte: Inscricoes_Torneio_Esportivo_TEC_v2</span>
+      </div>
+
+      <div class="audit-grid">
+        <!-- Left column: Filterable Roster Table -->
+        <div class="layer-box">
+          <div class="section-head">
+            <h3 class="subhead">Lista Completa de Atletas (18 únicos)</h3>
+            <span class="label" id="roster-filter-count">Exibindo 18 de 18</span>
+          </div>
+
+          <div class="controls-row" style="padding: 0; background: transparent;">
+            <div class="field-group">
+              <label class="field-label" for="roster-search">Buscar por nome do aluno</label>
+              <input type="text" class="field-input" id="roster-search" placeholder="Ex: Kauã, Manuela, Thiago..." oninput="filterRosterTable()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="roster-class-filter">Filtrar por Turma</label>
+              <select class="field-select" id="roster-class-filter" onchange="filterRosterTable()">
+                <option value="ALL">Todas as turmas (7 grupos)</option>
+                <option value="DS (2° Ano Tarde)">DS (2° Ano Tarde) — 5</option>
+                <option value="DS (1° Ano Manhã)">DS (1° Ano Manhã) — 3</option>
+                <option value="RH (1° Ano Manhã)">RH (1° Ano Manhã) — 3*</option>
+                <option value="DS (1° Ano Tarde)">DS (1° Ano Tarde) — 2</option>
+                <option value="ST (1° Ano Manhã)">ST (1° Ano Manhã) — 2</option>
+                <option value="DS (3° Ano Tarde)">DS (3° Ano Tarde) — 1</option>
+                <option value="RH (3° Ano Manhã)">RH (3° Ano Manhã) — 1</option>
+                <option value="ST (2° Ano Manhã)">ST (2° Ano Manhã) — 1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="background: var(--background);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nº</th>
+                  <th>Nome do Aluno</th>
+                  <th>Turma Completa</th>
+                  <th>Dupla</th>
+                  <th>Situação na Planilha</th>
+                </tr>
+              </thead>
+              <tbody id="roster-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right column: Distribution Chart & Deduplication Notes -->
+        <div class="layer-box card-wrapper">
+          <div class="layer-inner">
+            <span class="label">Distribuição por Sala</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm) 0;">Atletas por Turma (Restrição de 1ª Fase)</h3>
+            <div class="chart-legend" style="margin-bottom: var(--space-md);">
+              <span class="legend-item"><span class="legend-swatch"></span>Com 2+ atletas (exige separação)</span>
+              <span class="legend-item"><span class="legend-swatch is-context"></span>Atleta único na turma</span>
+            </div>
+            <div class="chart-list" id="class-chart-list"></div>
+          </div>
+
+          <div class="layer-inner">
+            <span class="label">Reconciliação da Planilha</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm) 0;">Duplicidades e Pendências Tratadas</h3>
+            <div class="dedup-list">
+              <div class="dedup-item">
+                <strong>5 duplas com inscrição mútua consolidada</strong>
+                <span style="font-size: 0.875rem; color: var(--on-surface-variant);">
+                  Benício Galoflo &amp; Rafael Paccagnella (DS 1º M); Erick Henrry &amp; Murillo Araújo (ST 1º M); Gabriel Fernandes &amp; Gustavo Ferreira (DS 2º T); Guilherme Ferreira &amp; Kauê Guerra (DS 2º T); Kauã de Jesus &amp; Leonardo Alcântara/Custódio (DS 1º T).
+                </span>
+              </div>
+              <div class="dedup-item">
+                <strong>Arthur Otávio &amp; Nathanael Rodrigues (RH 1º M*)</strong>
+                <span style="font-size: 0.875rem; color: var(--on-surface-variant);">
+                  Arthur Otávio consta como nome do time com Nathanael Rodrigues (RH 1° Ano Manhã) como integrante; sem linha individual própria na planilha, é tratado preventivamente no grupo RH (1° Ano Manhã) para evitar confronto na 1ª fase.
+                </span>
+              </div>
+              <div class="dedup-item">
+                <strong>6 atletas sem dupla definida</strong>
+                <span style="font-size: 0.875rem; color: var(--on-surface-variant);">
+                  Thiago Matos Novaes (ST 2º M — "Não tenho dupla") e 5 alunos listados em "Sem dupla definida" (Bryan Isac, Gabriel Todinca, Isaac, Ygor Santos e Manuela — o cabeçalho da planilha indicava 4, mas há 5 linhas numeradas). Todos pertencem a salas diferentes entre si.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <span>Fonte dos dados: Inscricoes_Torneio_Esportivo_TEC_v2 - Tênis de Mesa.csv</span>
+      <span>Regra ativa: separação por Turma Completa e por parceria de Dupla na primeira fase</span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. SOURCE DATA (100% grounded in Inscricoes_Torneio_Esportivo_TEC_v2)
+    // =========================================================================
+    const ATHLETES = [
+      {
+        id: `A01`,
+        name: `Arthur Otávio Batista de Barros`,
+        curso: `RH`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `RH (1° Ano Manhã)*`,
+        turmaKey: `RH-1-M`,
+        pairId: `D1`,
+        csvNote: `Líder do time (turma inferida pelo parceiro RH 1° Ano Manhã)`
+      },
+      {
+        id: `A02`,
+        name: `Nathanael Rodrigues Guimarães`,
+        curso: `RH`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `RH (1° Ano Manhã)`,
+        turmaKey: `RH-1-M`,
+        pairId: `D1`,
+        csvNote: `Integrante do time Arthur Otávio · COMPLETO`
+      },
+      {
+        id: `A03`,
+        name: `Benício Galoflo`,
+        curso: `DS`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `DS (1° Ano Manhã)`,
+        turmaKey: `DS-1-M`,
+        pairId: `D2`,
+        csvNote: `Inscrição mútua com Rafael Paccagnella (OK)`
+      },
+      {
+        id: `A04`,
+        name: `Rafael Paccagnella`,
+        curso: `DS`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `DS (1° Ano Manhã)`,
+        turmaKey: `DS-1-M`,
+        pairId: `D2`,
+        csvNote: `Inscrição mútua com Benício Galoflo (OK)`
+      },
+      {
+        id: `A05`,
+        name: `Erick Henrry da Silva Santiago`,
+        curso: `ST`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `ST (1° Ano Manhã)`,
+        turmaKey: `ST-1-M`,
+        pairId: `D3`,
+        csvNote: `Inscrição mútua com Murillo Araújo Santiago`
+      },
+      {
+        id: `A06`,
+        name: `Murillo Araújo Santiago`,
+        curso: `ST`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `ST (1° Ano Manhã)`,
+        turmaKey: `ST-1-M`,
+        pairId: `D3`,
+        csvNote: `Inscrição mútua (grafia Murilo/Murillo na planilha)`
+      },
+      {
+        id: `A07`,
+        name: `Gabriel Fernandes Araujo`,
+        curso: `DS`,
+        serie: `2° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (2° Ano Tarde)`,
+        turmaKey: `DS-2-T`,
+        pairId: `D4`,
+        csvNote: `Inscrição mútua com Gustavo Ferreira Silva`
+      },
+      {
+        id: `A08`,
+        name: `Gustavo Ferreira Silva`,
+        curso: `DS`,
+        serie: `2° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (2° Ano Tarde)`,
+        turmaKey: `DS-2-T`,
+        pairId: `D4`,
+        csvNote: `Inscrição mútua com Gabriel Fernandes Araujo`
+      },
+      {
+        id: `A09`,
+        name: `Guilherme Ferreira Alves Moreira`,
+        curso: `DS`,
+        serie: `2° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (2° Ano Tarde)`,
+        turmaKey: `DS-2-T`,
+        pairId: `D5`,
+        csvNote: `Inscrição mútua com Kauê Guerra de Souza`
+      },
+      {
+        id: `A10`,
+        name: `Kauê Guerra de Souza`,
+        curso: `DS`,
+        serie: `2° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (2° Ano Tarde)`,
+        turmaKey: `DS-2-T`,
+        pairId: `D5`,
+        csvNote: `Inscrição mútua com Guilherme Ferreira`
+      },
+      {
+        id: `A11`,
+        name: `Kauã de Jesus Barbosa`,
+        curso: `DS`,
+        serie: `1° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (1° Ano Tarde)`,
+        turmaKey: `DS-1-T`,
+        pairId: `D6`,
+        csvNote: `Inscrição mútua com Leonardo Alcântara/Custódio (OK)`
+      },
+      {
+        id: `A12`,
+        name: `Leonardo Alcântara (Custódio)`,
+        curso: `DS`,
+        serie: `1° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (1° Ano Tarde)`,
+        turmaKey: `DS-1-T`,
+        pairId: `D6`,
+        csvNote: `Inscrição mútua (Leonardo Alcântara / Custódio)`
+      },
+      {
+        id: `A13`,
+        name: `Thiago Matos Novaes`,
+        curso: `ST`,
+        serie: `2° Ano`,
+        periodo: `Manhã`,
+        turma: `ST (2° Ano Manhã)`,
+        turmaKey: `ST-2-M`,
+        pairId: null,
+        csvNote: `Registrado em "Não tenho dupla" · COMPLETO`
+      },
+      {
+        id: `A14`,
+        name: `Bryan Isac Araujo`,
+        curso: `DS`,
+        serie: `3° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (3° Ano Tarde)`,
+        turmaKey: `DS-3-T`,
+        pairId: null,
+        csvNote: `Sem dupla definida (item 1) · PENDENTE`
+      },
+      {
+        id: `A15`,
+        name: `Gabriel Todinca Lopes`,
+        curso: `DS`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `DS (1° Ano Manhã)`,
+        turmaKey: `DS-1-M`,
+        pairId: null,
+        csvNote: `Sem dupla definida (item 2) · PENDENTE`
+      },
+      {
+        id: `A16`,
+        name: `Isaac`,
+        curso: `DS`,
+        serie: `2° Ano`,
+        periodo: `Tarde`,
+        turma: `DS (2° Ano Tarde)`,
+        turmaKey: `DS-2-T`,
+        pairId: null,
+        csvNote: `Sem dupla definida (item 3) · PENDENTE`
+      },
+      {
+        id: `A17`,
+        name: `Ygor Santos Correia`,
+        curso: `RH`,
+        serie: `1° Ano`,
+        periodo: `Manhã`,
+        turma: `RH (1° Ano Manhã)`,
+        turmaKey: `RH-1-M`,
+        pairId: null,
+        csvNote: `Sem dupla definida (item 4) · PENDENTE`
+      },
+      {
+        id: `A18`,
+        name: `Manuela`,
+        curso: `RH`,
+        serie: `3° Ano`,
+        periodo: `Manhã`,
+        turma: `RH (3° Ano Manhã)`,
+        turmaKey: `RH-3-M`,
+        pairId: null,
+        csvNote: `Sem dupla definida (item 5) · PENDENTE`
+      }
+    ];
+
+    const CONFIRMED_DOUBLES = [
+      {
+        id: `D1`,
+        name: `Arthur Otávio & Nathanael Rodrigues`,
+        players: [`A01`, `A02`],
+        turma: `RH (1° Ano Manhã)*`,
+        turmaKeys: [`RH-1-M`],
+        origin: `Confirmada`
+      },
+      {
+        id: `D2`,
+        name: `Benício Galoflo & Rafael Paccagnella`,
+        players: [`A03`, `A04`],
+        turma: `DS (1° Ano Manhã)`,
+        turmaKeys: [`DS-1-M`],
+        origin: `Confirmada`
+      },
+      {
+        id: `D3`,
+        name: `Erick Henrry & Murillo Santiago`,
+        players: [`A05`, `A06`],
+        turma: `ST (1° Ano Manhã)`,
+        turmaKeys: [`ST-1-M`],
+        origin: `Confirmada`
+      },
+      {
+        id: `D4`,
+        name: `Gabriel Fernandes & Gustavo Ferreira`,
+        players: [`A07`, `A08`],
+        turma: `DS (2° Ano Tarde)`,
+        turmaKeys: [`DS-2-T`],
+        origin: `Confirmada`
+      },
+      {
+        id: `D5`,
+        name: `Guilherme Ferreira & Kauê Guerra`,
+        players: [`A09`, `A10`],
+        turma: `DS (2° Ano Tarde)`,
+        turmaKeys: [`DS-2-T`],
+        origin: `Confirmada`
+      },
+      {
+        id: `D6`,
+        name: `Kauã de Jesus & Leonardo Alcântara`,
+        players: [`A11`, `A12`],
+        turma: `DS (1° Ano Tarde)`,
+        turmaKeys: [`DS-1-T`],
+        origin: `Confirmada`
+      }
+    ];
+
+    // Optional pairs formed from the 6 solo registrants (different classes paired together)
+    const EXTRA_SOLO_DOUBLES = [
+      {
+        id: `D7`,
+        name: `Thiago Novaes & Bryan Isac`,
+        players: [`A13`, `A14`],
+        turma: `ST 2° M + DS 3° T`,
+        turmaKeys: [`ST-2-M`, `DS-3-T`],
+        origin: `Avulsa (sorteada)`
+      },
+      {
+        id: `D8`,
+        name: `Gabriel Todinca & Ygor Santos`,
+        players: [`A15`, `A17`],
+        turma: `DS 1° M + RH 1° M`,
+        turmaKeys: [`DS-1-M`, `RH-1-M`],
+        origin: `Avulsa (sorteada)`
+      },
+      {
+        id: `D9`,
+        name: `Isaac & Manuela`,
+        players: [`A16`, `A18`],
+        turma: `DS 2° T + RH 3° M`,
+        turmaKeys: [`DS-2-T`, `RH-3-M`],
+        origin: `Avulsa (sorteada)`
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MODEL & DEFAULT CONFLICT-FREE SEEDS
+    // =========================================================================
+    function createInitialState() {
+      return {
+        activeView: `all`,
+        doublesPool: `confirmed`, // 'confirmed' | 'with-solos'
+        singlesPool: `all-18`,    // 'all-18' | 'solo-6'
+        doublesOrder: [`D4`, `D6`, `D2`, `D5`, `D3`, `D1`],
+        doubles9Order: [`D7`, `D8`, `D4`, `D9`, `D2`, `D6`, `D5`, `D3`, `D1`],
+        singlesOrder18: [
+          `A16`, `A17`, // P1: Isaac (DS 2T) vs Ygor (RH 1M)
+          `A15`, `A13`, // P2: Gabriel Todinca (DS 1M) vs Thiago (ST 2M)
+          `A07`, `A03`, // O1: Gabriel F (DS 2T) vs Benicio (DS 1M)
+          `A08`, `A04`, // O2: Gustavo F (DS 2T) vs Rafael (DS 1M)
+          `A09`, `A11`, // O3: Guilherme F (DS 2T) vs Kaua (DS 1T)
+          `A10`, `A12`, // O4: Kaue G (DS 2T) vs Leonardo (DS 1T)
+          `A01`, `A05`, // O5: Arthur (RH 1M*) vs Erick (ST 1M)
+          `A02`, `A06`, // O6: Nathanael (RH 1M) vs Murillo (ST 1M)
+          `A14`,        // O7 opponent: Bryan (DS 3T) vs Winner P2
+          `A18`         // O8 opponent: Manuela (RH 3M) vs Winner P1
+        ],
+        singlesOrder6: [`A13`, `A14`, `A15`, `A16`, `A17`, `A18`],
+        winners: {
+          doubles: {},
+          singles: {}
+        },
+        drawCount: 0
+      };
+    }
+
+    let appState = createInitialState();
+
+    // =========================================================================
+    // 3. LOOKUP & CONSTRAINT HELPERS
+    // =========================================================================
+    function getAthleteById(id) {
+      return ATHLETES.find(function (a) { return a.id === id; }) || null;
+    }
+
+    function getDoublesCatalog() {
+      if (appState.doublesPool === `with-solos`) {
+        return CONFIRMED_DOUBLES.concat(EXTRA_SOLO_DOUBLES);
+      }
+      return CONFIRMED_DOUBLES;
+    }
+
+    function getEntryById(mode, id) {
+      if (!id) return null;
+      if (mode === `doubles`) {
+        const all = CONFIRMED_DOUBLES.concat(EXTRA_SOLO_DOUBLES);
+        return all.find(function (d) { return d.id === id; }) || null;
+      }
+      return getAthleteById(id);
+    }
+
+    function entriesConflict(mode, entryA, entryB) {
+      if (!entryA || !entryB) return false;
+      if (mode === `doubles`) {
+        return entryA.turmaKeys.some(function (k) {
+          return entryB.turmaKeys.indexOf(k) !== -1;
+        });
+      }
+      // Individual: conflict if same class OR same doubles partner
+      if (entryA.turmaKey === entryB.turmaKey) return true;
+      if (entryA.pairId && entryB.pairId && entryA.pairId === entryB.pairId) return true;
+      return false;
+    }
+
+    function getConflictReason(mode, entryA, entryB) {
+      if (!entryA || !entryB) return null;
+      if (mode === `doubles`) {
+        const shared = entryA.turmaKeys.filter(function (k) {
+          return entryB.turmaKeys.indexOf(k) !== -1;
+        });
+        if (shared.length > 0) {
+          return `Mesma turma (${entryA.turma})`;
+        }
+        return null;
+      }
+      const reasons = [];
+      if (entryA.turmaKey === entryB.turmaKey) {
+        reasons.push(`mesma sala (${entryA.turma})`);
+      }
+      if (entryA.pairId && entryB.pairId && entryA.pairId === entryB.pairId) {
+        reasons.push(`mesma dupla (${entryA.pairId})`);
+      }
+      if (reasons.length === 0) return null;
+      return reasons.join(` + `);
+    }
+
+    // =========================================================================
+    // 4. BRACKET TOPOLOGY BUILDERS
+    // =========================================================================
+    function buildDoublesBracket(state) {
+      const winners = state.winners.doubles || {};
+      if (state.doublesPool === `with-solos`) {
+        const ord = state.doubles9Order;
+        // 9 teams: 1 Prelim (ord[0] vs ord[1]) -> 8-slot QF -> SF -> Final
+        const p1A = getEntryById(`doubles`, ord[0]);
+        const p1B = getEntryById(`doubles`, ord[1]);
+        const p1WinnerId = winners[`DUP-P1`] || null;
+        const p1Winner = getEntryById(`doubles`, p1WinnerId);
+
+        const qf1A = p1Winner;
+        const qf1B = getEntryById(`doubles`, ord[2]);
+        const qf2A = getEntryById(`doubles`, ord[3]);
+        const qf2B = getEntryById(`doubles`, ord[4]);
+        const qf3A = getEntryById(`doubles`, ord[5]);
+        const qf3B = getEntryById(`doubles`, ord[6]);
+        const qf4A = getEntryById(`doubles`, ord[7]);
+        const qf4B = getEntryById(`doubles`, ord[8]);
+
+        const qf1W = getEntryById(`doubles`, winners[`DUP-Q1`]);
+        const qf2W = getEntryById(`doubles`, winners[`DUP-Q2`]);
+        const qf3W = getEntryById(`doubles`, winners[`DUP-Q3`]);
+        const qf4W = getEntryById(`doubles`, winners[`DUP-Q4`]);
+
+        const sf1W = getEntryById(`doubles`, winners[`DUP-S1`]);
+        const sf2W = getEntryById(`doubles`, winners[`DUP-S2`]);
+        const finalW = getEntryById(`doubles`, winners[`DUP-F`]);
+
+        // For QF1 conflict check, evaluate both Prelim candidates if winner undecided
+        const qf1Conflict = p1Winner
+          ? getConflictReason(`doubles`, p1Winner, qf1B)
+          : (getConflictReason(`doubles`, p1A, qf1B) || getConflictReason(`doubles`, p1B, qf1B));
+
+        return {
+          mode: `doubles`,
+          rounds: [
+            {
+              title: `Preliminar`,
+              subtitle: `1º jogo · 9 → 8`,
+              matches: [
+                {
+                  id: `DUP-P1`,
+                  roundLabel: `Preliminar`,
+                  isFirstPhase: true,
+                  slotA: p1A,
+                  slotB: p1B,
+                  placeholderA: `Dupla 1`,
+                  placeholderB: `Dupla 2`,
+                  winnerId: p1WinnerId,
+                  conflict: getConflictReason(`doubles`, p1A, p1B)
+                }
+              ]
+            },
+            {
+              title: `Quartas de Final`,
+              subtitle: `1ª fase · 4 jogos`,
+              matches: [
+                {
+                  id: `DUP-Q1`,
+                  roundLabel: `Quartas de Final`,
+                  isFirstPhase: true,
+                  slotA: qf1A,
+                  slotB: qf1B,
+                  placeholderA: `Vencedor DUP-P1`,
+                  placeholderB: `Dupla`,
+                  winnerId: winners[`DUP-Q1`] || null,
+                  conflict: qf1Conflict
+                },
+                {
+                  id: `DUP-Q2`,
+                  roundLabel: `Quartas de Final`,
+                  isFirstPhase: true,
+                  slotA: qf2A,
+                  slotB: qf2B,
+                  winnerId: winners[`DUP-Q2`] || null,
+                  conflict: getConflictReason(`doubles`, qf2A, qf2B)
+                },
+                {
+                  id: `DUP-Q3`,
+                  roundLabel: `Quartas de Final`,
+                  isFirstPhase: true,
+                  slotA: qf3A,
+                  slotB: qf3B,
+                  winnerId: winners[`DUP-Q3`] || null,
+                  conflict: getConflictReason(`doubles`, qf3A, qf3B)
+                },
+                {
+                  id: `DUP-Q4`,
+                  roundLabel: `Quartas de Final`,
+                  isFirstPhase: true,
+                  slotA: qf4A,
+                  slotB: qf4B,
+                  winnerId: winners[`DUP-Q4`] || null,
+                  conflict: getConflictReason(`doubles`, qf4A, qf4B)
+                }
+              ]
+            },
+            {
+              title: `Semifinais`,
+              subtitle: `2 jogos`,
+              matches: [
+                {
+                  id: `DUP-S1`,
+                  roundLabel: `Semifinal`,
+                  isFirstPhase: false,
+                  slotA: qf1W,
+                  slotB: qf2W,
+                  placeholderA: `Vencedor DUP-Q1`,
+                  placeholderB: `Vencedor DUP-Q2`,
+                  winnerId: winners[`DUP-S1`] || null,
+                  conflict: null
+                },
+                {
+                  id: `DUP-S2`,
+                  roundLabel: `Semifinal`,
+                  isFirstPhase: false,
+                  slotA: qf3W,
+                  slotB: qf4W,
+                  placeholderA: `Vencedor DUP-Q3`,
+                  placeholderB: `Vencedor DUP-Q4`,
+                  winnerId: winners[`DUP-S2`] || null,
+                  conflict: null
+                }
+              ]
+            },
+            {
+              title: `Final`,
+              subtitle: `Decisão`,
+              matches: [
+                {
+                  id: `DUP-F`,
+                  roundLabel: `Final`,
+                  isFirstPhase: false,
+                  slotA: sf1W,
+                  slotB: sf2W,
+                  placeholderA: `Vencedor DUP-S1`,
+                  placeholderB: `Vencedor DUP-S2`,
+                  winnerId: winners[`DUP-F`] || null,
+                  conflict: null
+                }
+              ]
+            }
+          ],
+          champion: finalW,
+          orderArray: ord
+        };
+      }
+
+      // Default: 6 confirmed pairs -> 4 QF slots (2 active + 2 BYE) -> 2 SF -> Final
+      const ord = state.doublesOrder;
+      const q1A = getEntryById(`doubles`, ord[0]);
+      const q1B = getEntryById(`doubles`, ord[1]);
+      const q2A = getEntryById(`doubles`, ord[2]); // BYE 1
+      const q3A = getEntryById(`doubles`, ord[3]);
+      const q3B = getEntryById(`doubles`, ord[4]);
+      const q4A = getEntryById(`doubles`, ord[5]); // BYE 2
+
+      const q1W = getEntryById(`doubles`, winners[`DUP-Q1`]);
+      const q3W = getEntryById(`doubles`, winners[`DUP-Q3`]);
+      const s1W = getEntryById(`doubles`, winners[`DUP-S1`]);
+      const s2W = getEntryById(`doubles`, winners[`DUP-S2`]);
+      const finalW = getEntryById(`doubles`, winners[`DUP-F`]);
+
+      return {
+        mode: `doubles`,
+        rounds: [
+          {
+            title: `1ª Fase (Quartas)`,
+            subtitle: `2 jogos + 2 BYEs`,
+            matches: [
+              {
+                id: `DUP-Q1`,
+                roundLabel: `1ª Fase`,
+                isFirstPhase: true,
+                slotA: q1A,
+                slotB: q1B,
+                winnerId: winners[`DUP-Q1`] || null,
+                conflict: getConflictReason(`doubles`, q1A, q1B)
+              },
+              {
+                id: `DUP-B1`,
+                roundLabel: `1ª Fase (BYE)`,
+                isFirstPhase: true,
+                isBye: true,
+                slotA: q2A,
+                slotB: null,
+                placeholderB: `BYE (avanço direto)`,
+                winnerId: q2A ? q2A.id : null,
+                conflict: null
+              },
+              {
+                id: `DUP-Q2`,
+                roundLabel: `1ª Fase`,
+                isFirstPhase: true,
+                slotA: q3A,
+                slotB: q3B,
+                winnerId: winners[`DUP-Q2`] || null,
+                conflict: getConflictReason(`doubles`, q3A, q3B)
+              },
+              {
+                id: `DUP-B2`,
+                roundLabel: `1ª Fase (BYE)`,
+                isFirstPhase: true,
+                isBye: true,
+                slotA: q4A,
+                slotB: null,
+                placeholderB: `BYE (avanço direto)`,
+                winnerId: q4A ? q4A.id : null,
+                conflict: null
+              }
+            ]
+          },
+          {
+            title: `Semifinais`,
+            subtitle: `2 jogos`,
+            matches: [
+              {
+                id: `DUP-S1`,
+                roundLabel: `Semifinal`,
+                isFirstPhase: false,
+                slotA: q1W,
+                slotB: q2A,
+                placeholderA: `Vencedor DUP-Q1`,
+                winnerId: winners[`DUP-S1`] || null,
+                conflict: null
+              },
+              {
+                id: `DUP-S2`,
+                roundLabel: `Semifinal`,
+                isFirstPhase: false,
+                slotA: q3W,
+                slotB: q4A,
+                placeholderA: `Vencedor DUP-Q2`,
+                winnerId: winners[`DUP-S2`] || null,
+                conflict: null
+              }
+            ]
+          },
+          {
+            title: `Final`,
+            subtitle: `Decisão`,
+            matches: [
+              {
+                id: `DUP-F`,
+                roundLabel: `Final`,
+                isFirstPhase: false,
+                slotA: s1W,
+                slotB: s2W,
+                placeholderA: `Vencedor DUP-S1`,
+                placeholderB: `Vencedor DUP-S2`,
+                winnerId: winners[`DUP-F`] || null,
+                conflict: null
+              }
+            ]
+          }
+        ],
+        champion: finalW,
+        orderArray: ord
+      };
+    }
+
+    function buildSinglesBracket(state) {
+      const winners = state.winners.singles || {};
+      if (state.singlesPool === `solo-6`) {
+        const ord = state.singlesOrder6;
+        const q1A = getEntryById(`singles`, ord[0]);
+        const q1B = getEntryById(`singles`, ord[1]);
+        const q2A = getEntryById(`singles`, ord[2]);
+        const q3A = getEntryById(`singles`, ord[3]);
+        const q3B = getEntryById(`singles`, ord[4]);
+        const q4A = getEntryById(`singles`, ord[5]);
+
+        const q1W = getEntryById(`singles`, winners[`IND-Q1`]);
+        const q2W = getEntryById(`singles`, winners[`IND-Q2`]);
+        const s1W = getEntryById(`singles`, winners[`IND-S1`]);
+        const s2W = getEntryById(`singles`, winners[`IND-S2`]);
+        const finalW = getEntryById(`singles`, winners[`IND-F`]);
+
+        return {
+          mode: `singles`,
+          rounds: [
+            {
+              title: `1ª Fase (Quartas)`,
+              subtitle: `2 jogos + 2 BYEs`,
+              matches: [
+                {
+                  id: `IND-Q1`,
+                  roundLabel: `1ª Fase`,
+                  isFirstPhase: true,
+                  slotA: q1A,
+                  slotB: q1B,
+                  winnerId: winners[`IND-Q1`] || null,
+                  conflict: getConflictReason(`singles`, q1A, q1B)
+                },
+                {
+                  id: `IND-B1`,
+                  roundLabel: `1ª Fase (BYE)`,
+                  isFirstPhase: true,
+                  isBye: true,
+                  slotA: q2A,
+                  slotB: null,
+                  placeholderB: `BYE (avanço direto)`,
+                  winnerId: q2A ? q2A.id : null,
+                  conflict: null
+                },
+                {
+                  id: `IND-Q2`,
+                  roundLabel: `1ª Fase`,
+                  isFirstPhase: true,
+                  slotA: q3A,
+                  slotB: q3B,
+                  winnerId: winners[`IND-Q2`] || null,
+                  conflict: getConflictReason(`singles`, q3A, q3B)
+                },
+                {
+                  id: `IND-B2`,
+                  roundLabel: `1ª Fase (BYE)`,
+                  isFirstPhase: true,
+                  isBye: true,
+                  slotA: q4A,
+                  slotB: null,
+                  placeholderB: `BYE (avanço direto)`,
+                  winnerId: q4A ? q4A.id : null,
+                  conflict: null
+                }
+              ]
+            },
+            {
+              title: `Semifinais`,
+              subtitle: `2 jogos`,
+              matches: [
+                {
+                  id: `IND-S1`,
+                  roundLabel: `Semifinal`,
+                  isFirstPhase: false,
+                  slotA: q1W,
+                  slotB: q2A,
+                  placeholderA: `Vencedor IND-Q1`,
+                  winnerId: winners[`IND-S1`] || null,
+                  conflict: null
+                },
+                {
+                  id: `IND-S2`,
+                  roundLabel: `Semifinal`,
+                  isFirstPhase: false,
+                  slotA: q2W,
+                  slotB: q4A,
+                  placeholderA: `Vencedor IND-Q2`,
+                  winnerId: winners[`IND-S2`] || null,
+                  conflict: null
+                }
+              ]
+            },
+            {
+              title: `Final`,
+              subtitle: `Decisão`,
+              matches: [
+                {
+                  id: `IND-F`,
+                  roundLabel: `Final`,
+                  isFirstPhase: false,
+                  slotA: s1W,
+                  slotB: s2W,
+                  placeholderA: `Vencedor IND-S1`,
+                  placeholderB: `Vencedor IND-S2`,
+                  winnerId: winners[`IND-F`] || null,
+                  conflict: null
+                }
+              ]
+            }
+          ],
+          champion: finalW,
+          orderArray: ord
+        };
+      }
+
+      // Default: 18 athletes -> 2 Preliminar -> 8 Oitavas -> 4 Quartas -> 2 Semis -> Final
+      const ord = state.singlesOrder18;
+      const p1A = getEntryById(`singles`, ord[0]);
+      const p1B = getEntryById(`singles`, ord[1]);
+      const p2A = getEntryById(`singles`, ord[2]);
+      const p2B = getEntryById(`singles`, ord[3]);
+
+      const p1W = getEntryById(`singles`, winners[`IND-P1`]);
+      const p2W = getEntryById(`singles`, winners[`IND-P2`]);
+
+      const o1A = getEntryById(`singles`, ord[4]);
+      const o1B = getEntryById(`singles`, ord[5]);
+      const o2A = getEntryById(`singles`, ord[6]);
+      const o2B = getEntryById(`singles`, ord[7]);
+      const o3A = getEntryById(`singles`, ord[8]);
+      const o3B = getEntryById(`singles`, ord[9]);
+      const o4A = getEntryById(`singles`, ord[10]);
+      const o4B = getEntryById(`singles`, ord[11]);
+      const o5A = getEntryById(`singles`, ord[12]);
+      const o5B = getEntryById(`singles`, ord[13]);
+      const o6A = getEntryById(`singles`, ord[14]);
+      const o6B = getEntryById(`singles`, ord[15]);
+      const o7A = getEntryById(`singles`, ord[16]);
+      const o7B = p2W;
+      const o8A = getEntryById(`singles`, ord[17]);
+      const o8B = p1W;
+
+      // For O7 and O8, check both possible Preliminar winners if undecided
+      const o7Conflict = p2W
+        ? getConflictReason(`singles`, o7A, p2W)
+        : (getConflictReason(`singles`, o7A, p2A) || getConflictReason(`singles`, o7A, p2B));
+      const o8Conflict = p1W
+        ? getConflictReason(`singles`, o8A, p1W)
+        : (getConflictReason(`singles`, o8A, p1A) || getConflictReason(`singles`, o8A, p1B));
+
+      const o1W = getEntryById(`singles`, winners[`IND-O1`]);
+      const o2W = getEntryById(`singles`, winners[`IND-O2`]);
+      const o3W = getEntryById(`singles`, winners[`IND-O3`]);
+      const o4W = getEntryById(`singles`, winners[`IND-O4`]);
+      const o5W = getEntryById(`singles`, winners[`IND-O5`]);
+      const o6W = getEntryById(`singles`, winners[`IND-O6`]);
+      const o7W = getEntryById(`singles`, winners[`IND-O7`]);
+      const o8W = getEntryById(`singles`, winners[`IND-O8`]);
+
+      const q1W = getEntryById(`singles`, winners[`IND-Q1`]);
+      const q2W = getEntryById(`singles`, winners[`IND-Q2`]);
+      const q3W = getEntryById(`singles`, winners[`IND-Q3`]);
+      const q4W = getEntryById(`singles`, winners[`IND-Q4`]);
+
+      const s1W = getEntryById(`singles`, winners[`IND-S1`]);
+      const s2W = getEntryById(`singles`, winners[`IND-S2`]);
+      const finalW = getEntryById(`singles`, winners[`IND-F`]);
+
+      return {
+        mode: `singles`,
+        rounds: [
+          {
+            title: `Preliminar`,
+            subtitle: `18 → 16 · 2 jogos`,
+            matches: [
+              {
+                id: `IND-P1`,
+                roundLabel: `Preliminar`,
+                isFirstPhase: true,
+                slotA: p1A,
+                slotB: p1B,
+                winnerId: winners[`IND-P1`] || null,
+                conflict: getConflictReason(`singles`, p1A, p1B)
+              },
+              {
+                id: `IND-P2`,
+                roundLabel: `Preliminar`,
+                isFirstPhase: true,
+                slotA: p2A,
+                slotB: p2B,
+                winnerId: winners[`IND-P2`] || null,
+                conflict: getConflictReason(`singles`, p2A, p2B)
+              }
+            ]
+          },
+          {
+            title: `Oitavas de Final`,
+            subtitle: `1ª fase · 8 jogos`,
+            matches: [
+              { id: `IND-O1`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o1A, slotB: o1B, winnerId: winners[`IND-O1`] || null, conflict: getConflictReason(`singles`, o1A, o1B) },
+              { id: `IND-O2`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o2A, slotB: o2B, winnerId: winners[`IND-O2`] || null, conflict: getConflictReason(`singles`, o2A, o2B) },
+              { id: `IND-O3`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o3A, slotB: o3B, winnerId: winners[`IND-O3`] || null, conflict: getConflictReason(`singles`, o3A, o3B) },
+              { id: `IND-O4`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o4A, slotB: o4B, winnerId: winners[`IND-O4`] || null, conflict: getConflictReason(`singles`, o4A, o4B) },
+              { id: `IND-O5`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o5A, slotB: o5B, winnerId: winners[`IND-O5`] || null, conflict: getConflictReason(`singles`, o5A, o5B) },
+              { id: `IND-O6`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o6A, slotB: o6B, winnerId: winners[`IND-O6`] || null, conflict: getConflictReason(`singles`, o6A, o6B) },
+              { id: `IND-O7`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o7A, slotB: o7B, placeholderB: `Vencedor IND-P2`, winnerId: winners[`IND-O7`] || null, conflict: o7Conflict },
+              { id: `IND-O8`, roundLabel: `Oitavas`, isFirstPhase: true, slotA: o8A, slotB: o8B, placeholderB: `Vencedor IND-P1`, winnerId: winners[`IND-O8`] || null, conflict: o8Conflict }
+            ]
+          },
+          {
+            title: `Quartas de Final`,
+            subtitle: `4 jogos`,
+            matches: [
+              { id: `IND-Q1`, roundLabel: `Quartas`, isFirstPhase: false, slotA: o1W, slotB: o2W, placeholderA: `Vencedor IND-O1`, placeholderB: `Vencedor IND-O2`, winnerId: winners[`IND-Q1`] || null, conflict: null },
+              { id: `IND-Q2`, roundLabel: `Quartas`, isFirstPhase: false, slotA: o3W, slotB: o4W, placeholderA: `Vencedor IND-O3`, placeholderB: `Vencedor IND-O4`, winnerId: winners[`IND-Q2`] || null, conflict: null },
+              { id: `IND-Q3`, roundLabel: `Quartas`, isFirstPhase: false, slotA: o5W, slotB: o6W, placeholderA: `Vencedor IND-O5`, placeholderB: `Vencedor IND-O6`, winnerId: winners[`IND-Q3`] || null, conflict: null },
+              { id: `IND-Q4`, roundLabel: `Quartas`, isFirstPhase: false, slotA: o7W, slotB: o8W, placeholderA: `Vencedor IND-O7`, placeholderB: `Vencedor IND-O8`, winnerId: winners[`IND-Q4`] || null, conflict: null }
+            ]
+          },
+          {
+            title: `Semifinais`,
+            subtitle: `2 jogos`,
+            matches: [
+              { id: `IND-S1`, roundLabel: `Semifinal`, isFirstPhase: false, slotA: q1W, slotB: q2W, placeholderA: `Vencedor IND-Q1`, placeholderB: `Vencedor IND-Q2`, winnerId: winners[`IND-S1`] || null, conflict: null },
+              { id: `IND-S2`, roundLabel: `Semifinal`, isFirstPhase: false, slotA: q3W, slotB: q4W, placeholderA: `Vencedor IND-Q3`, placeholderB: `Vencedor IND-Q4`, winnerId: winners[`IND-S2`] || null, conflict: null }
+            ]
+          },
+          {
+            title: `Final`,
+            subtitle: `Decisão`,
+            matches: [
+              { id: `IND-F`, roundLabel: `Final`, isFirstPhase: false, slotA: s1W, slotB: s2W, placeholderA: `Vencedor IND-S1`, placeholderB: `Vencedor IND-S2`, winnerId: winners[`IND-F`] || null, conflict: null }
+            ]
+          }
+        ],
+        champion: finalW,
+        orderArray: ord
+      };
+    }
+
+    // =========================================================================
+    // 5. CONFLICT-FREE RANDOM DRAW SOLVER
+    // =========================================================================
+    function shuffleCopy(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function isValidDoubles6Order(ord) {
+      const d = ord.map(function (id) { return getEntryById(`doubles`, id); });
+      if (entriesConflict(`doubles`, d[0], d[1])) return false; // QF1
+      if (entriesConflict(`doubles`, d[3], d[4])) return false; // QF2
+      // Also avoid same-class in SF if possible
+      if (entriesConflict(`doubles`, d[0], d[2]) || entriesConflict(`doubles`, d[1], d[2])) return false;
+      if (entriesConflict(`doubles`, d[3], d[5]) || entriesConflict(`doubles`, d[4], d[5])) return false;
+      return true;
+    }
+
+    function isValidDoubles9Order(ord) {
+      const d = ord.map(function (id) { return getEntryById(`doubles`, id); });
+      if (entriesConflict(`doubles`, d[0], d[1])) return false; // P1
+      if (entriesConflict(`doubles`, d[0], d[2]) || entriesConflict(`doubles`, d[1], d[2])) return false; // QF1
+      if (entriesConflict(`doubles`, d[3], d[4])) return false; // QF2
+      if (entriesConflict(`doubles`, d[5], d[6])) return false; // QF3
+      if (entriesConflict(`doubles`, d[7], d[8])) return false; // QF4
+      return true;
+    }
+
+    function isValidSingles18Order(ord) {
+      const a = ord.map(function (id) { return getEntryById(`singles`, id); });
+      if (entriesConflict(`singles`, a[0], a[1])) return false;   // P1
+      if (entriesConflict(`singles`, a[2], a[3])) return false;   // P2
+      if (entriesConflict(`singles`, a[4], a[5])) return false;   // O1
+      if (entriesConflict(`singles`, a[6], a[7])) return false;   // O2
+      if (entriesConflict(`singles`, a[8], a[9])) return false;   // O3
+      if (entriesConflict(`singles`, a[10], a[11])) return false; // O4
+      if (entriesConflict(`singles`, a[12], a[13])) return false; // O5
+      if (entriesConflict(`singles`, a[14], a[15])) return false; // O6
+      // O7: a[16] vs both P2 candidates (a[2], a[3])
+      if (entriesConflict(`singles`, a[16], a[2]) || entriesConflict(`singles`, a[16], a[3])) return false;
+      // O8: a[17] vs both P1 candidates (a[0], a[1])
+      if (entriesConflict(`singles`, a[17], a[0]) || entriesConflict(`singles`, a[17], a[1])) return false;
+      return true;
+    }
+
+    function findConflictFreeOrder(baseIds, validatorFn) {
+      for (let attempt = 0; attempt < 4000; attempt++) {
+        const candidate = shuffleCopy(baseIds);
+        if (validatorFn(candidate)) return candidate;
+      }
+      return baseIds;
+    }
+
+    // =========================================================================
+    // 6. WINNER PROPAGATION & CASCADE CLEANUP
+    // =========================================================================
+    function sanitizeDownstreamWinners(mode) {
+      const bracket = mode === `doubles` ? buildDoublesBracket(appState) : buildSinglesBracket(appState);
+      const wMap = appState.winners[mode];
+      let changed = true;
+      while (changed) {
+        changed = false;
+        const currentBracket = mode === `doubles` ? buildDoublesBracket(appState) : buildSinglesBracket(appState);
+        for (let r = 0; r < currentBracket.rounds.length; r++) {
+          const round = currentBracket.rounds[r];
+          for (let m = 0; m < round.matches.length; m++) {
+            const match = round.matches[m];
+            if (match.isBye) continue;
+            const winId = wMap[match.id];
+            if (winId) {
+              const validA = match.slotA && match.slotA.id === winId;
+              const validB = match.slotB && match.slotB.id === winId;
+              if (!validA && !validB) {
+                delete wMap[match.id];
+                changed = true;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. PERSISTENCE VIA GEMINI NOTEBOOK SHIM API
+    // =========================================================================
+    async function saveState() {
+      const statusEl = document.getElementById(`persist-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Alterações salvas`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Modo local ativo`;
+        }
+      } else {
+        if (statusEl) statusEl.textContent = `Chaves atualizadas`;
+      }
+    }
+
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.doublesOrder && saved.singlesOrder18) {
+            appState = Object.assign(createInitialState(), saved);
+            if (!appState.winners) appState.winners = { doubles: {}, singles: {} };
+          }
+        } catch (err) {
+          // Keep default seed
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderBracketTree(containerId, bracket) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const totalColsClass = `cols-` + bracket.rounds.length;
+      let html = `<div class="bracket-grid ${totalColsClass}">`;
+
+      for (let r = 0; r < bracket.rounds.length; r++) {
+        const round = bracket.rounds[r];
+        html += `<div class="round-col">`;
+        html += `<div class="round-header"><span class="subhead" style="font-size: 0.9375rem;">${round.title}</span><span class="label">${round.subtitle}</span></div>`;
+        html += `<div class="round-matches">`;
+
+        for (let m = 0; m < round.matches.length; m++) {
+          const match = round.matches[m];
+          const hasConflict = Boolean(match.conflict);
+          const isComplete = Boolean(match.winnerId) && !match.isBye;
+          const cardClasses = [
+            `match-card`,
+            hasConflict ? `has-conflict` : ``,
+            isComplete ? `is-complete` : ``,
+            match.isBye ? `is-bye` : ``
+          ].filter(Boolean).join(` `);
+
+          let statusHtml = `<span class="label">Aguardando</span>`;
+          if (match.isBye) {
+            statusHtml = `<span class="label">Avanço direto</span>`;
+          } else if (hasConflict) {
+            statusHtml = `<span class="match-status-conflict">Conflito: ${match.conflict}</span>`;
+          } else if (match.isFirstPhase && match.slotA && match.slotB) {
+            statusHtml = `<span class="match-status-ok">Salas distintas ✓</span>`;
+          } else if (isComplete) {
+            statusHtml = `<span class="match-status-ok">Definido ✓</span>`;
+          }
+
+          html += `<div class="${cardClasses}">`;
+          html += `<div class="match-meta"><span>${match.id}</span>${statusHtml}</div>`;
+
+          // Slot A
+          html += renderSlotButton(bracket.mode, match, match.slotA, match.placeholderA || `A definir`, false);
+          // Slot B
+          html += renderSlotButton(bracket.mode, match, match.slotB, match.placeholderB || `A definir`, match.isBye);
+
+          html += `</div>`;
+        }
+
+        html += `</div></div>`;
+      }
+
+      // Champion column
+      const champTitle = bracket.mode === `doubles` ? `Dupla Campeã` : `Campeão Individual`;
+      const champName = bracket.champion ? bracket.champion.name : `A definir na Final`;
+      const champSub = bracket.champion ? bracket.champion.turma : `Clique nos vencedores das partidas`;
+      html += `<div class="round-col">`;
+      html += `<div class="round-header"><span class="subhead" style="font-size: 0.9375rem;">Resultado</span><span class="label">Pódio</span></div>`;
+      html += `<div class="round-matches"><div class="champion-box">`;
+      html += `<span class="label">${champTitle}</span>`;
+      html += `<span class="champion-name">${champName}</span>`;
+      html += `<span class="slot-turma" style="align-self: flex-start;">${champSub}</span>`;
+      html += `</div></div></div>`;
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderSlotButton(mode, match, entry, placeholder, isByeSlot) {
+      if (!entry) {
+        return `<button type="button" class="slot-btn" disabled><div class="slot-top"><span class="slot-name" style="font-weight: 400; color: var(--on-surface-variant);">${placeholder}</span></div></button>`;
+      }
+      const isWinner = match.winnerId === entry.id;
+      const isEliminated = Boolean(match.winnerId) && !isWinner && !match.isBye;
+      const canClick = !match.isBye && Boolean(match.slotA) && Boolean(match.slotB);
+      const btnClasses = [
+        `slot-btn`,
+        isWinner ? `is-winner` : ``,
+        isEliminated ? `is-eliminated` : ``
+      ].filter(Boolean).join(` `);
+
+      const subTag = mode === `singles` && entry.pairId ? `<span>Dupla ${entry.pairId}</span>` : ``;
+      const clickAttr = canClick ? `onclick="selectWinner('${mode}', '${match.id}', '${entry.id}')"` : `disabled`;
+
+      return `
+        <button type="button" class="${btnClasses}" ${clickAttr}>
+          <div class="slot-top">
+            <span class="slot-name">${entry.name}</span>
+            <span class="slot-code">${entry.id}</span>
+          </div>
+          <div class="slot-sub">
+            <span class="slot-turma">${entry.turma}</span>
+            ${subTag}
+          </div>
+        </button>
+      `;
+    }
+
+    function renderMatchTable(tbodyId, bracket) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+
+      const firstPhaseMatches = bracket.rounds
+        .reduce(function (acc, round) {
+          return acc.concat(round.matches);
+        }, [])
+        .filter(function (m) { return m.isFirstPhase; });
+
+      let html = ``;
+      for (let i = 0; i < firstPhaseMatches.length; i++) {
+        const m = firstPhaseMatches[i];
+        const nameA = m.slotA ? m.slotA.name : (m.placeholderA || `A definir`);
+        const turmaA = m.slotA ? m.slotA.turma : `—`;
+        const nameB = m.isBye ? `BYE (avanço direto)` : (m.slotB ? m.slotB.name : (m.placeholderB || `A definir`));
+        const turmaB = m.isBye ? `—` : (m.slotB ? m.slotB.turma : `—`);
+        const winnerEntry = m.winnerId ? getEntryById(bracket.mode, m.winnerId) : null;
+        const winnerText = winnerEntry ? winnerEntry.name : `Em aberto`;
+
+        let ruleBadge = `<span class="tag tag-green">Sem conflito ✓</span>`;
+        if (m.isBye) {
+          ruleBadge = `<span class="tag tag-neutral">BYE automático</span>`;
+        } else if (m.conflict) {
+          ruleBadge = `<span class="tag tag-red">Conflito: ${m.conflict}</span>`;
+        }
+
+        html += `<tr class="${m.conflict ? `is-conflict-row` : ``}">`;
+        html += `<td class="td-mono">${m.id}</td>`;
+        html += `<td>${m.roundLabel}</td>`;
+        html += `<td><strong>${nameA}</strong></td>`;
+        html += `<td class="td-mono">${turmaA}</td>`;
+        html += `<td>${nameB}</td>`;
+        html += `<td class="td-mono">${turmaB}</td>`;
+        html += `<td>${ruleBadge}</td>`;
+        html += `<td>${winnerText}</td>`;
+        html += `</tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderSwapSelectors(mode, orderArray) {
+      const selA = document.getElementById(mode === `doubles` ? `doubles-swap-a` : `singles-swap-a`);
+      const selB = document.getElementById(mode === `doubles` ? `doubles-swap-b` : `singles-swap-b`);
+      if (!selA || !selB) return;
+
+      const prevA = selA.value;
+      const prevB = selB.value;
+
+      let opts = ``;
+      for (let i = 0; i < orderArray.length; i++) {
+        const entry = getEntryById(mode, orderArray[i]);
+        if (!entry) continue;
+        opts += `<option value="${entry.id}">Pos. ${i + 1} · ${entry.name} (${entry.turma})</option>`;
+      }
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+
+      if (prevA && orderArray.indexOf(prevA) !== -1) selA.value = prevA;
+      else if (orderArray.length > 0) selA.value = orderArray[0];
+
+      if (prevB && orderArray.indexOf(prevB) !== -1) selB.value = prevB;
+      else if (orderArray.length > 1) selB.value = orderArray[1];
+    }
+
+    function renderRosterTable() {
+      const tbody = document.getElementById(`roster-table-body`);
+      const countEl = document.getElementById(`roster-filter-count`);
+      const searchInput = document.getElementById(`roster-search`);
+      const classSelect = document.getElementById(`roster-class-filter`);
+      if (!tbody) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const classFilter = classSelect ? classSelect.value : `ALL`;
+
+      const filtered = ATHLETES.filter(function (a) {
+        const matchesQuery = !query || a.name.toLowerCase().indexOf(query) !== -1 || a.turma.toLowerCase().indexOf(query) !== -1;
+        const normalizedTurma = a.turma.replace(`*`, ``);
+        const matchesClass = classFilter === `ALL` || normalizedTurma === classFilter;
+        return matchesQuery && matchesClass;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Exibindo ${filtered.length} de ${ATHLETES.length}`;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const a = filtered[i];
+        const pairTag = a.pairId
+          ? `<span class="tag tag-blue">${a.pairId}</span>`
+          : `<span class="tag tag-neutral">Sem dupla</span>`;
+        html += `<tr>`;
+        html += `<td class="td-mono">${a.id}</td>`;
+        html += `<td><strong>${a.name}</strong></td>`;
+        html += `<td class="td-mono">${a.turma}</td>`;
+        html += `<td>${pairTag}</td>`;
+        html += `<td style="color: var(--on-surface-variant);">${a.csvNote}</td>`;
+        html += `</tr>`;
+      }
+      if (filtered.length === 0) {
+        html = `<tr><td colspan="5" style="color: var(--on-surface-variant);">Nenhum aluno encontrado para o filtro aplicado. Limpe a busca para visualizar todos os 18 registros.</td></tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderClassChart() {
+      const container = document.getElementById(`class-chart-list`);
+      if (!container) return;
+
+      const counts = {};
+      for (let i = 0; i < ATHLETES.length; i++) {
+        const label = ATHLETES[i].turma.replace(`*`, ``);
+        counts[label] = (counts[label] || 0) + 1;
+      }
+
+      const rows = Object.keys(counts)
+        .map(function (k) { return { label: k, count: counts[k] }; })
+        .sort(function (a, b) { return b.count - a.count; });
+
+      const maxVal = rows.length > 0 ? rows[0].count : 1;
+      let html = ``;
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        const pct = Math.round((r.count / maxVal) * 100);
+        const isMulti = r.count >= 2;
+        html += `
+          <div class="chart-row">
+            <span class="label chart-label" style="color: var(--on-surface); text-transform: none; letter-spacing: 0;">${r.label}</span>
+            <div class="chart-track">
+              <div class="chart-fill ${isMulti ? `` : `is-secondary`}" style="width: ${pct}%;"></div>
+            </div>
+            <span class="td-num">${r.count} ${r.count === 1 ? `atleta` : `atletas`}</span>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function countBracketStats(bracket) {
+      let conflicts = 0;
+      let playable = 0;
+      let completed = 0;
+
+      for (let r = 0; r < bracket.rounds.length; r++) {
+        const matches = bracket.rounds[r].matches;
+        for (let m = 0; m < matches.length; m++) {
+          const match = matches[m];
+          if (match.isFirstPhase && match.conflict) conflicts++;
+          if (!match.isBye) {
+            playable++;
+            if (match.winnerId) completed++;
+          }
+        }
+      }
+      return { conflicts: conflicts, playable: playable, completed: completed };
+    }
+
+    function updateKPIsAndBadges(doublesBracket, singlesBracket) {
+      const dStats = countBracketStats(doublesBracket);
+      const sStats = countBracketStats(singlesBracket);
+
+      const totalConflicts = dStats.conflicts + sStats.conflicts;
+      const totalPlayable = dStats.playable + sStats.playable;
+      const totalCompleted = dStats.completed + sStats.completed;
+
+      const doublesCount = appState.doublesPool === `with-solos` ? 9 : 6;
+      const singlesCount = appState.singlesPool === `solo-6` ? 6 : 18;
+
+      const kpiDoubles = document.getElementById(`kpi-doubles`);
+      if (kpiDoubles) kpiDoubles.textContent = String(doublesCount);
+
+      const tabDoublesCount = document.getElementById(`tab-doubles-count`);
+      if (tabDoublesCount) tabDoublesCount.textContent = `${doublesCount} duplas`;
+
+      const tabSinglesCount = document.getElementById(`tab-singles-count`);
+      if (tabSinglesCount) tabSinglesCount.textContent = `${singlesCount} atletas`;
+
+      const kpiConflicts = document.getElementById(`kpi-conflicts`);
+      const kpiConflictTile = document.getElementById(`kpi-conflict-tile`);
+      const kpiConflictsHelper = document.getElementById(`kpi-conflicts-helper`);
+      if (kpiConflicts) kpiConflicts.textContent = String(totalConflicts);
+      if (kpiConflictTile) {
+        kpiConflictTile.className = `kpi-tile ` + (totalConflicts === 0 ? `is-positive` : `is-conflict`);
+      }
+      if (kpiConflictsHelper) {
+        kpiConflictsHelper.textContent = totalConflicts === 0
+          ? `Todas as chaves respeitam a regra`
+          : `${totalConflicts} confronto(s) com mesma turma/dupla`;
+      }
+
+      const kpiProgress = document.getElementById(`kpi-progress`);
+      if (kpiProgress) kpiProgress.textContent = `${totalCompleted}/${totalPlayable}`;
+
+      const dBadge = document.getElementById(`doubles-conflict-badge`);
+      if (dBadge) {
+        dBadge.innerHTML = dStats.conflicts === 0
+          ? `<span class="tag tag-green">0 conflitos de sala na 1ª fase</span>`
+          : `<span class="tag tag-red">${dStats.conflicts} conflito(s) de sala detectado(s)</span>`;
+      }
+
+      const sBadge = document.getElementById(`singles-conflict-badge`);
+      if (sBadge) {
+        sBadge.innerHTML = sStats.conflicts === 0
+          ? `<span class="tag tag-green">0 conflitos de sala ou dupla na 1ª fase</span>`
+          : `<span class="tag tag-red">${sStats.conflicts} conflito(s) detectado(s)</span>`;
+      }
+
+      const banner = document.getElementById(`global-banner`);
+      const bannerText = document.getElementById(`global-banner-text`);
+      const seedLabel = document.getElementById(`global-seed-label`);
+      if (banner && bannerText) {
+        if (totalConflicts === 0) {
+          banner.className = `notice-strip is-success`;
+          bannerText.textContent = `Chaveamentos validados com 0 conflitos de turma ou parceria na primeira fase (${doublesCount} duplas e ${singlesCount} atletas no individual).`;
+        } else {
+          banner.className = `notice-strip is-error`;
+          bannerText.textContent = `Atenção: há ${totalConflicts} confronto(s) na 1ª fase envolvendo atletas ou duplas da mesma turma/parceria após troca manual. Use "Sortear" para corrigir.`;
+        }
+      }
+      if (seedLabel) {
+        seedLabel.textContent = appState.drawCount === 0
+          ? `Semente determinística`
+          : `Sorteio #${appState.drawCount}`;
+      }
+    }
+
+    function applyViewVisibility() {
+      const view = appState.activeView || `all`;
+      const secDoubles = document.getElementById(`section-doubles`);
+      const secSingles = document.getElementById(`section-singles`);
+      const secAudit = document.getElementById(`section-audit`);
+
+      if (secDoubles) secDoubles.classList.toggle(`is-hidden`, view !== `all` && view !== `doubles`);
+      if (secSingles) secSingles.classList.toggle(`is-hidden`, view !== `all` && view !== `singles`);
+      if (secAudit) secAudit.classList.toggle(`is-hidden`, view !== `all` && view !== `audit`);
+
+      const tabs = [
+        { id: `tab-all`, key: `all` },
+        { id: `tab-doubles`, key: `doubles` },
+        { id: `tab-singles`, key: `singles` },
+        { id: `tab-audit`, key: `audit` }
+      ];
+      for (let i = 0; i < tabs.length; i++) {
+        const el = document.getElementById(tabs[i].id);
+        if (!el) continue;
+        const active = view === tabs[i].key;
+        el.classList.toggle(`is-active`, active);
+        el.setAttribute(`aria-selected`, active ? `true` : `false`);
+      }
+
+      const dSelect = document.getElementById(`doubles-pool-select`);
+      if (dSelect) dSelect.value = appState.doublesPool;
+      const sSelect = document.getElementById(`singles-pool-select`);
+      if (sSelect) sSelect.value = appState.singlesPool;
+    }
+
+    function renderAll() {
+      applyViewVisibility();
+
+      const doublesBracket = buildDoublesBracket(appState);
+      const singlesBracket = buildSinglesBracket(appState);
+
+      renderBracketTree(`doubles-bracket-container`, doublesBracket);
+      renderMatchTable(`doubles-table-body`, doublesBracket);
+      renderSwapSelectors(`doubles`, doublesBracket.orderArray);
+
+      renderBracketTree(`singles-bracket-container`, singlesBracket);
+      renderMatchTable(`singles-table-body`, singlesBracket);
+      renderSwapSelectors(`singles`, singlesBracket.orderArray);
+
+      updateKPIsAndBadges(doublesBracket, singlesBracket);
+    }
+
+    // =========================================================================
+    // 9. HOISTED EVENT HANDLERS (Safe for inline onclick / onchange / oninput)
+    // =========================================================================
+    function setActiveView(view) {
+      appState.activeView = view;
+      applyViewVisibility();
+      saveState();
+    }
+
+    function changeDoublesPool(poolValue) {
+      appState.doublesPool = poolValue;
+      appState.winners.doubles = {};
+      renderAll();
+      saveState();
+    }
+
+    function changeSinglesPool(poolValue) {
+      appState.singlesPool = poolValue;
+      appState.winners.singles = {};
+      renderAll();
+      saveState();
+    }
+
+    function selectWinner(mode, matchId, entryId) {
+      if (!appState.winners[mode]) appState.winners[mode] = {};
+      if (appState.winners[mode][matchId] === entryId) {
+        delete appState.winners[mode][matchId];
+      } else {
+        appState.winners[mode][matchId] = entryId;
+      }
+      sanitizeDownstreamWinners(mode);
+      renderAll();
+      saveState();
+    }
+
+    function reshuffleBracket(mode) {
+      if (mode === `doubles`) {
+        if (appState.doublesPool === `with-solos`) {
+          const all9 = CONFIRMED_DOUBLES.concat(EXTRA_SOLO_DOUBLES).map(function (d) { return d.id; });
+          appState.doubles9Order = findConflictFreeOrder(all9, isValidDoubles9Order);
+        } else {
+          const all6 = CONFIRMED_DOUBLES.map(function (d) { return d.id; });
+          appState.doublesOrder = findConflictFreeOrder(all6, isValidDoubles6Order);
+        }
+        appState.winners.doubles = {};
+      } else {
+        if (appState.singlesPool === `solo-6`) {
+          const soloIds = [`A13`, `A14`, `A15`, `A16`, `A17`, `A18`];
+          appState.singlesOrder6 = shuffleCopy(soloIds);
+        } else {
+          const all18 = ATHLETES.map(function (a) { return a.id; });
+          appState.singlesOrder18 = findConflictFreeOrder(all18, isValidSingles18Order);
+        }
+        appState.winners.singles = {};
+      }
+      appState.drawCount = (appState.drawCount || 0) + 1;
+      renderAll();
+      saveState();
+    }
+
+    function reshuffleAllBrackets() {
+      if (appState.doublesPool === `with-solos`) {
+        const all9 = CONFIRMED_DOUBLES.concat(EXTRA_SOLO_DOUBLES).map(function (d) { return d.id; });
+        appState.doubles9Order = findConflictFreeOrder(all9, isValidDoubles9Order);
+      } else {
+        const all6 = CONFIRMED_DOUBLES.map(function (d) { return d.id; });
+        appState.doublesOrder = findConflictFreeOrder(all6, isValidDoubles6Order);
+      }
+      if (appState.singlesPool === `solo-6`) {
+        appState.singlesOrder6 = shuffleCopy([`A13`, `A14`, `A15`, `A16`, `A17`, `A18`]);
+      } else {
+        const all18 = ATHLETES.map(function (a) { return a.id; });
+        appState.singlesOrder18 = findConflictFreeOrder(all18, isValidSingles18Order);
+      }
+      appState.winners = { doubles: {}, singles: {} };
+      appState.drawCount = (appState.drawCount || 0) + 1;
+      renderAll();
+      saveState();
+    }
+
+    function resetBracketResults(mode, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.innerHTML = `<span>Clique novamente para confirmar</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.innerHTML = `<span>Limpar Resultados</span>`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.innerHTML = `<span>Limpar Resultados</span>`;
+      appState.winners[mode] = {};
+      renderAll();
+      saveState();
+    }
+
+    function executeSwap(mode) {
+      const selA = document.getElementById(mode === `doubles` ? `doubles-swap-a` : `singles-swap-a`);
+      const selB = document.getElementById(mode === `doubles` ? `doubles-swap-b` : `singles-swap-b`);
+      const fb = document.getElementById(mode === `doubles` ? `doubles-swap-feedback` : `singles-swap-feedback`);
+      if (!selA || !selB) return;
+
+      const idA = selA.value;
+      const idB = selB.value;
+      if (!idA || !idB || idA === idB) {
+        if (fb) fb.textContent = `Escolha duas posições diferentes para trocar.`;
+        return;
+      }
+
+      let targetArr = null;
+      if (mode === `doubles`) {
+        targetArr = appState.doublesPool === `with-solos` ? appState.doubles9Order : appState.doublesOrder;
+      } else {
+        targetArr = appState.singlesPool === `solo-6` ? appState.singlesOrder6 : appState.singlesOrder18;
+      }
+
+      const idxA = targetArr.indexOf(idA);
+      const idxB = targetArr.indexOf(idB);
+      if (idxA === -1 || idxB === -1) return;
+
+      const tmp = targetArr[idxA];
+      targetArr[idxA] = targetArr[idxB];
+      targetArr[idxB] = tmp;
+
+      appState.winners[mode] = {};
+      renderAll();
+
+      const updatedBracket = mode === `doubles` ? buildDoublesBracket(appState) : buildSinglesBracket(appState);
+      const stats = countBracketStats(updatedBracket);
+      if (fb) {
+        fb.textContent = stats.conflicts === 0
+          ? `Troca aplicada (Pos. ${idxA + 1} ↔ Pos. ${idxB + 1}) · 0 conflitos.`
+          : `Troca aplicada · Atenção: ${stats.conflicts} conflito(s) de sala/dupla criado(s).`;
+      }
+      saveState();
+    }
+
+    function filterRosterTable() {
+      renderRosterTable();
+    }
+
+    function exportAllBracketsCsv() {
+      const doublesBracket = buildDoublesBracket(appState);
+      const singlesBracket = buildSinglesBracket(appState);
+      const lines = [`Modalidade;Jogo;Fase;Competidor A;Turma A;Competidor B;Turma B;Status Regra;Vencedor`];
+
+      function appendBracketRows(label, bracket) {
+        for (let r = 0; r < bracket.rounds.length; r++) {
+          const round = bracket.rounds[r];
+          for (let m = 0; m < round.matches.length; m++) {
+            const match = round.matches[m];
+            const nameA = match.slotA ? match.slotA.name : (match.placeholderA || `A definir`);
+            const turmaA = match.slotA ? match.slotA.turma : `-`;
+            const nameB = match.isBye ? `BYE` : (match.slotB ? match.slotB.name : (match.placeholderB || `A definir`));
+            const turmaB = match.isBye ? `-` : (match.slotB ? match.slotB.turma : `-`);
+            const rule = match.isBye ? `BYE` : (match.conflict ? `Conflito: ${match.conflict}` : `Sem conflito`);
+            const winEntry = match.winnerId ? getEntryById(bracket.mode, match.winnerId) : null;
+            const winName = winEntry ? winEntry.name : `Em aberto`;
+            lines.push(`${label};${match.id};${round.title};${nameA};${turmaA};${nameB};${turmaB};${rule};${winName}`);
+          }
+        }
+      }
+
+      appendBracketRows(`Duplas`, doublesBracket);
+      appendBracketRows(`Individual`, singlesBracket);
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `chaveamento_tenis_de_mesa.csv`
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `chaveamento_tenis_de_mesa.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadInitialState();
+      renderClassChart();
+      renderRosterTable();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
